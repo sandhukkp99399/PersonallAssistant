@@ -1,0 +1,41 @@
+{
+  "name": "personal-assistant",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "node apps/api/scripts/setup-env.mjs",
+    "dev": "concurrently -k -n api,web \"npm run dev -w @pa/api\" \"npm run dev -w @pa/web\"",
+    "build": "npm run build -w @pa/web && npm run build -w @pa/api",
+    "start": "npm run start -w @pa/api",
+    "typecheck": "concurrently -g \"npm:typecheck:*\"",
+    "typecheck:api": "tsc -p apps/api --noEmit",
+    "typecheck:web": "tsc -p apps/web --noEmit",
+    "test": "concurrently -g \"npm:test:api\" \"npm:test:web\"",
+    "test:api": "npm test -w @pa/api",
+    "test:web": "npm test -w @pa/web",
+    "lint": "eslint .",
+    "format": "prettier --write \"{apps,packages}/**/*.{ts,tsx,css,json}\"",
+    "test:e2e": "npm run build && node apps/web/e2e/run.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

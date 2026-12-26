@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: apps/api/.env
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      WEB_APP_URL: ${WEB_APP_URL:-http://localhost:5000}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      MONGODB_URI: mongodb://mongo:27017/personal_assistant
+      REDIS_URL: redis://redis:6379
+      FILE_STORAGE_PATH: /data/files
+    ports: ['127.0.0.1:5000:5000']
+    volumes: ['files:/data']
+    depends_on: [mongo, redis]
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes: ['mongo:/data/db']
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+volumes:
+  files:
+  mongo:
